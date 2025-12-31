@@ -1,0 +1,95 @@
+﻿@using IveTest.Dto
+@model IveTest.Dto.ClothsDto
+
+@section Product {
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+}
+
+@{
+    ViewData["Title"] = "IVE";
+}
+
+<section id="prodetails" class="section-p1">
+    <div class="single-pro-image">
+        @* <img src="/MIYEON X.jpg" width="100%" id="MainImg" alt=""/> *@
+        <img src="/kcgupload/news2/@($"{Model.Id}.jpg?@DateTime.Now.Ticks")" loading="lazy" id="MainImg" alt="@Model.Name">
+
+
+        <div class="small-img-group">
+            @foreach (var img in Model.RandomImages)
+            {
+                <div class="small-img-col">
+                    <img src="@img" width="100%" class="small-img" alt="Random Image" />
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="single-pro-details">
+        <h6>@Model.brand</h6>
+        <h4>@Model.Name</h4>
+        <h2>@Model.dollers</h2>
+
+        <form asp-controller="Cart" asp-action="Index" method="post">
+            <select name="size">
+                <option>Select Size</option>
+                <option>XL</option>
+                <option>XXL</option>
+                <option>Small</option>
+                <option>Large</option>
+            </select>
+
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <input type="hidden" name="name" value="@Model.Name" />
+            <input type="hidden" name="price" value="@Model.dollers" />
+
+
+            <input type="number" name="quantity" value="1" min="1" />
+            <button type="submit" class="normal">Add To Cart</button>
+            <h3>Product Details</h3>
+            <p>
+                This functional jacket,
+                designed specifically for urban explorers,
+                perfectly blends cutting-edge technical fabrics with a stylish,
+                minimalist aesthetic. Whether dealing with sudden downpours or fluctuating temperatures between cities,
+                it provides superior protection and comfort,
+                allowing you to stay at your best in any environment.
+            </p>
+            <h3>Key Features</h3>
+            <p>
+                Superior Waterproof Performance: Utilizes 3L (triple-layer) high-performance waterproof and breathable fabric comparable to GORE-TEX,
+                with a waterproof rating exceeding 20,000mm H2O, sufficient to handle heavy rain.
+                The fabric's micropores prevent water droplets from penetrating while allowing moisture to escape.
+            </p>
+            <p>
+                Highly Breathable and Stuffy: Excellent moisture permeability allows for rapid wicking away of sweat vapor, 
+                even during vigorous activity, 
+                ensuring a dry and comfortable feel inside and avoiding the stuffiness of traditional raincoats.
+            </p>
+        </form>
+
+    </div>
+
+</section>
+
+<section id="product" class="section-p1">
+    <h2>Featured Products</h2>
+    <p>Choose Miyeon's new items</p>
+    <div class="pro-container">
+        @await Component.InvokeAsync("ClothingList")
+    </div>
+</section>
+
+<section id="newletter" class="section-p1 section-m1">
+    <div class="newstext">
+        <h4>Sign up for Newsletter</h4>
+        <p>
+            Get E-mail updates about our latest shop and
+            <span>special offers.</span>
+        </p>
+    </div>
+    <div class="form">
+        <input type="text" placeholder="Your email address" />
+        <button class="normal">Sign Up</button>
+    </div>
+</section>

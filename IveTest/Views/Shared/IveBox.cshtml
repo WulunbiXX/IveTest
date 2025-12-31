@@ -1,0 +1,28 @@
+﻿@using IveTest.Dto
+@model IveDto
+
+<div class="box">
+    <div class="topLine">
+    </div>
+    <div class="divisionZone">@Model.IdolGroup</div>
+    <div class="ImageZone">
+        <img src="/kcgupload/news2/@(Model.Basic_IveID).jpg" loading="lazy">
+        <div class="dateZone">
+            <span>@Model.Birth</span>
+        </div>
+    </div>
+    <div class="textZone">
+        <div class="titleBox">
+            @Model.IdolName
+        </div>
+        <hr>
+        <div class="contentBox">
+            @Model.Contents
+        </div>
+    </div>
+    <div class="detailZone">
+        <a href="/Basic_News/Edit/@Model.Basic_IveID" rel="noopener noreferrer" target="_blank">
+            詳細資料
+        </a>
+    </div>
+</div>

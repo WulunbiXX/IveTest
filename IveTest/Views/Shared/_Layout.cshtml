@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - IveTest</title>
+    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/IveTest.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @RenderSection("Product", required: false)
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <nav class="custom-navbar">
+        <a class="navbar-logo" asp-area="" asp-controller="Home" asp-action="Index">
+            <img src="~/𝗜𝗩𝗘_𝗟𝗼𝗴𝗼.png" alt="IveTest Logo" class="logo">
+        </a>
+        <div>
+            <ul id="navbar">
+                <li>
+                    <a class="active" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Ive" asp-action="Index">Ive</a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Blog" asp-action="Index">Blog</a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="About" asp-action="Index">About</a>
+                </li>
+                @if (User.IsInRole("Edit"))
+                {
+
+                    <li>
+                        <a asp-area="" asp-controller="Basic_News" asp-action="Index">Database</a>
+                    </li>
+                }
+                <li>
+                    <a asp-area="" asp-controller="Cart" asp-action="Index"><i class="fa-solid fa-bag-shopping"></i></a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Login" asp-action="Index">登出</a>
+                </li>
+                <a id="close" asp-area="" asp-controller="Home" asp-action="Index"><i class="fa-solid fa-x"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <i id="bar" class="fas fa-outdent"></i>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy"><i class="fa-solid fa-bag-shopping"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img src="~/𝗜𝗩𝗘_𝗟𝗼𝗴𝗼.png" alt="" class="logo" />
+            <a asp-area="" asp-controller="Home" asp-action="Privacy"><h4>&copy; 2025 - Contact - Privacy</h4></a>
+            <p><strong>Adress:</strong> 北投區公館路</p>
+            <p><strong>Phone</strong> +01 2222 365 /(+91) 01 2345 6789</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-pinterest-p"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="#">About us</a>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <a href="#">Contact us</a>
+        </div>
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="#">sign in</a>
+            <a href="#">View Cart</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+
+        <div class="install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="~/app.jpg" alt="" />
+                <img src="~/play.jpg" alt="" />
+            </div>
+            <p>Secured Payment Geteways</p>
+            <img src="~/pay.png" alt="" />
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025, Tech2 etc - Html Css Ecommerce Template</p>
+        </div>
+    </footer>
+    @* <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> *@
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

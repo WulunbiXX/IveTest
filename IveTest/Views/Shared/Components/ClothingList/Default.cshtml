@@ -1,0 +1,10 @@
+﻿@using IveTest.Dto
+@model IEnumerable<ClothsDto>
+
+@foreach (var item in Model)
+{
+    <a asp-controller="Ive" asp-action="Details" asp-route-id="@item.Id">
+        @await Html.PartialAsync("ClothingBox", item)
+    </a>
+}
+<div style="clear:both"></div>

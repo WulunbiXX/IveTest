@@ -1,0 +1,16 @@
+﻿@using IveTest.Dto
+@model ClothsDto
+
+<div class="pro">
+    <img src="/kcgupload/news2/@(Model.Id).jpg?@DateTime.Now.Ticks" asp-append-version="true" loading="lazy" alt="">
+    <div class="des">
+        <span>@Model.brand</span>
+        <h5>@Model.Name</h5>
+        <div class="star">
+            <h6>@Model.rate</h6>
+            <i class="fas fa-star"></i>
+        </div>
+        <h4>$@Model.dollers</h4>
+    </div>
+    <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+</div>

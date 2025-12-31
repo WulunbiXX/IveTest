@@ -1,0 +1,44 @@
+﻿@using IveTest.Dto
+@model IEnumerable<IveTest.Dto.ClothsDto>
+@section Product {
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+}
+
+@{
+    ViewData["Title"] = "IVE";
+}
+
+<section id="page-hero">
+
+    <h2>Super value deals</h2>
+
+    <p>Save more with coupons & up to 70% off! </p>
+
+</section>
+
+<section id="product" class="section-p1">
+    <h2>New Arrivals</h2>
+    <p>Choose Miyeon's new items</p>
+    <div class="pro-container">
+        @await Component.InvokeAsync("ClothingList")
+    </div>
+</section>
+<section id="pagination" class="section-p1">
+    <a href="#">1</a>
+    <a href="#">2</a>
+    <a href="#"><i class="fa-solid fa-circle-chevron-right"></i></a>
+</section>
+
+<section id="newletter" class="section-p1 section-m1">
+    <div class="newstext">
+        <h4>Sign up for Newsletter</h4>
+        <p>
+            Get E-mail updates about our latest shop and
+            <span>special offers.</span>
+        </p>
+    </div>
+    <div class="form">
+        <input type="text" placeholder="Your email address" />
+        <button class="normal">Sign Up</button>
+    </div>
+</section>

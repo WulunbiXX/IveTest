@@ -1,0 +1,105 @@
+﻿@using IveTest.Dto
+@model IEnumerable<IveTest.Dto.ClothsDto>
+
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="hero">
+    <div class="hero-text">
+        <h4>Trade-in-officer</h4>
+        <h2>Super value deals</h2>
+        <h1>On all products</h1>
+        <p>Save more with coupons & up to 70% off! </p>
+        <button><a asp-area="" asp-controller="Ive" asp-action="Index">Shop Now</a></button>
+    </div>
+    <img src="~/Miyeon-Photo.png" class="hero-img" />
+</section>
+
+<section id="Menu" class="section-p1">
+    <div class="Menu-box">
+        <img src="~/FreeShipping.jpg" alt="" />
+        <h6>Free Shipping</h6>
+    </div>
+    <div class="Menu-box">
+        <img src="~/Online-ordering.png" alt="" />
+        <h6>Online ordering</h6>
+    </div>
+    <div class="Menu-box">
+        <img src="~/Coming-soon.png" alt="" class="comming" />
+        <h6>New product</h6>
+    </div>
+    <div class="Menu-box">
+        <img src="~/Sale.png" alt="" class="sale" />
+        <h6>Promotions</h6>
+    </div>
+    <div class="Menu-box">
+        <img src="~/service.png" alt="" class="support" />
+        <h6>F24/7 Support</h6>
+    </div>
+</section>
+
+<section id="product" class="section-p1">
+    <h2>New Arrivals</h2>
+    <p>Choose Miyeon's new items</p>
+    <div class="pro-container">
+        @await Component.InvokeAsync("ClothingList")
+    </div>
+</section>
+
+<section id="banner" class="section-m1">
+    <h4>Miyeon Discount</h4>
+    <h2>
+        Up to
+        <span>70% OFF</span>
+        - Catch Biggest Discount
+    </h2>
+    <a asp-area="" asp-controller="Ive" asp-action="Index"><button class="normal">Explore More</button></a>
+</section>
+
+<section id="sm-banner" class="section-p1">
+    <div class="banner-box">
+        <h4>crazt deal</h4>
+        <h2>buy 1 get 1 free</h2>
+        <span>The best classic dress is on sale at cara</span>
+        <button class="white"><a asp-area="" asp-controller="Blog" asp-action="Index">Learn More</a></button>
+    </div>
+    <div class="banner-box banner-box2">
+        <h4>Spring</h4>
+        <h2>upcoming season</h2>
+        <span>The best classic dress is on sale at cara</span>
+        <button class="white"><a asp-area="" asp-controller="Blog" asp-action="Index">Collection</a></button>
+
+    </div>
+</section>
+
+<section id="banner3">
+    <div class="banner-box">
+        <h2>SEASONAL SALE</h2>
+        <h3>Winter collection -50% off</h3>
+    </div>
+
+    <div class="banner-box banner-box2">
+        <h2>X miyeon</h2>
+        <h3>Get the latest miyeon products now!</h3>
+    </div>
+
+    <div class="banner-box banner-box3">
+        <h2>Popular coats</h2>
+        <h3>Popular items this month</h3>
+    </div>
+</section>
+
+<section id="newletter" class="section-p1 section-m1">
+    <div class="newstext">
+        <h4>Sign up for Newsletter</h4>
+        <p>Get E-mail updates about our latest shop and
+            <span>special offers.</span>
+        </p>
+    </div>
+    <div class="form">
+        <input type="text" placeholder="Your email address" />
+        <button class="normal">Sign Up</button>
+    </div>
+</section>

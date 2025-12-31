@@ -1,0 +1,53 @@
+﻿@model IEnumerable<IveTest.Dto.BlogDto>
+
+@section Product {
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+}
+
+@{
+    ViewData["Title"] = "Blog";
+}
+
+<section id="page-hero" class="blog-header">
+    <h2>#Readmore</h2>
+    <p>Read all case studies about our products</p>
+</section>
+
+<section id="blog">
+    @foreach (var item in Model.Take(5)) // 只顯示第(n)筆
+    {
+        <div class="blog-box">
+            <div class="blog-img">
+                <img src="~/lay.jpg" alt="" />
+            </div>
+            <div class="blog-details">
+                <h4>@item.ContextTitle</h4>
+                <p>@item.ContextDetail</p>
+                <a href="#">CONTINUE READING</a>
+                <p>點擊數: @item.Click</p>
+            </div>
+            <h3>@item.CreateDate.ToString("MM-dd")</h3>
+        </div>
+    }
+</section>
+
+
+<section id="pagination" class="section-p1">
+    <a asp-area="" asp-controller="Blog" asp-action="Index">1</a>
+    <a asp-area="" asp-controller="Blog" asp-action="Index2">2</a>
+    <a href="#"><i class="fa-solid fa-circle-chevron-right"></i></a>
+</section>
+
+<section id="newletter" class="section-p1 section-m1">
+    <div class="newstext">
+        <h4>Sign up for Newsletter</h4>
+        <p>
+            Get E-mail updates about our latest shop and
+            <span>special offers.</span>
+        </p>
+    </div>
+    <div class="form">
+        <input type="text" placeholder="Your email address" />
+        <button class="normal">Sign Up</button>
+    </div>
+</section>
